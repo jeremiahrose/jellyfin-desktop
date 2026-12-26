@@ -24,6 +24,7 @@ Window
   property string debugInfo: ""
   property string videoInfo: ""
   property string webUrl: ""
+  property int visibilityBeforeWebFullScreen: Window.Windowed
 
   property bool showSystemTrayIcon: webDesktopMode && components.system.isWindows &&
                                     components.settings.windowsTrayIcon
@@ -50,10 +51,6 @@ Window
 
   function toggleDebug() {
     showDebugLayer = !showDebugLayer
-  }
-
-  function setFullScreen(enable) {
-    visibility = enable ? Window.FullScreen : Window.Windowed
   }
 
   function minimizeWindow() {
@@ -312,10 +309,14 @@ Window
       }
     }
 
-    onFullScreenRequested:
+    onFullScreenRequested: function(request)
     {
       console.log("Request fullscreen: " + request.toggleOn)
-      mainWindow.setFullScreen(request.toggleOn)
+      const isEnteringFullScreen = request.toggleOn && !web.isFullScreen
+      if (isEnteringFullScreen)
+        mainWindow.visibilityBeforeWebFullScreen = mainWindow.visibility
+
+      mainWindow.visibility = request.toggleOn ? Window.FullScreen : mainWindow.visibilityBeforeWebFullScreen
       request.accept()
     }
 
