@@ -275,7 +275,15 @@ Window
         worldId: WebEngineScript.MainWorld
       }
 
-      web.profile.userScripts.collection = [ nativeshell ];
+      var standardGamepadLayout =
+      {
+        sourceUrl: "qrc:/web-client/extension/standardGamepadLayoutFor8BitDoUltimate.js",
+        injectionPoint: WebEngineScript.DocumentCreation,
+        worldId: WebEngineScript.MainWorld,
+        runOnSubframes: true
+      }
+
+      web.profile.userScripts.collection = [ nativeshell, standardGamepadLayout ];
     }
 
     onLoadingChanged: function(loadingInfo)
